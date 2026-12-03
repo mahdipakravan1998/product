@@ -955,7 +955,7 @@ document.addEventListener('change',e=>{const m={af_p:'p',af_g:'g',af_pr:'pr'}[e.
 /* ---------- admin (GitHub token kept only in this browser) ---------- */
 const A={token:null,ok:false,login:'',busy:false};
 try{A.token=localStorage.getItem('kp.token')}catch(e){}
-const REPO=()=>(S.D&&S.D.site.repo)||'Karashab/product';
+const REPO=()=>'mahdipakravan1998/product';
 const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
 async function gh(path,opt={}){
   const r=await fetch('https://api.github.com'+path,{...opt,headers:{Authorization:'Bearer '+A.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
