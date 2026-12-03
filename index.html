@@ -978,7 +978,7 @@ function loginHelp(err){
   if(err.stage==='readonly')return `<b>کلید فقط اجازه‌ی خواندن دارد.</b> در تنظیمات کلید، مجوز <bdi dir="ltr">Contents</bdi> را روی <bdi dir="ltr">Read and write</bdi> بگذارید.`;
   return `<b>کلید درست است${A.login?` (حساب <bdi dir="ltr">${esc(A.login)}</bdi>)`:''}، ولی به مخزن <bdi dir="ltr">${esc(RNAME())}</bdi> دسترسی ندارد.</b> یکی از این سه مورد را بررسی کنید:
     <ol style="margin:6px 0 0;padding-inline-start:20px"><li>هنگام ساخت کلید، <b>Resource owner</b> روی <bdi>${esc(ORG())}</bdi> باشد، نه حساب شخصی.</li>
-    <li>در <b>Repository access</b> مخزن <bdi dir="ltr">${esc(RNAME())}</bdi> انتخاب شده باشد (نه <bdi dir="ltr">product</bdi>).</li>
+    <li>در <b>Repository access</b> مخزن <bdi dir="ltr">${esc(RNAME())}</bdi> انتخاب شده باشد .</li>
     <li>اگر سازمان برای کلیدها تأیید می‌خواهد، کلید در انتظار تأیید است: ${approve} را باز کنید و آن را <b>Approve</b> کنید.</li></ol>`}
 const ghErr=e=>e&&e.status===401?'کلید دسترسی نامعتبر یا منقضی است.':e&&(e.status===403||e.status===404)?'این کلید اجازه‌ی نوشتن در مخزن را ندارد.':e&&e.status===422?'فایلی با همین نام وجود دارد.':e&&e.status===409?'تداخل با تغییر دیگری پیش آمد؛ دوباره تلاش کنید.':'ارتباط با GitHub برقرار نشد؛ اتصال اینترنت را بررسی کنید.';
 const safeName=s=>String(s).replace(/[\\/:*?"<>|#%\u0000-\u001f]+/g,' ').replace(/^\.+/,'').replace(/\s+/g,' ').trim().slice(0,90);
@@ -993,7 +993,7 @@ function renderAdmin(){
     <div class="codebox"><b>ساخت کلید (فقط یک بار):</b><ol style="margin:4px 0 0;padding-inline-start:20px">
     <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">این صفحه‌ی GitHub</a> را باز کنید.</li>
     <li><b>Token name</b>: یک نام دلخواه، مثلاً <bdi dir="ltr">dashboard</bdi>. <b>Expiration</b>: یک سال یا بیشتر.</li>
-    <li><b>Resource owner</b>: <bdi>${esc(ORG())}</bdi> (نه حساب شخصی).</li>
+    <li><b>Resource owner</b>: <bdi>${esc(ORG())}</bdi> .</li>
     <li><b>Repository access</b>: گزینه‌ی <bdi dir="ltr">Only select repositories</bdi> و مخزن <bdi dir="ltr">${esc(RNAME())}</bdi>.</li>
     <li><b>Permissions</b> ← <bdi dir="ltr">Repository permissions</bdi>: <bdi dir="ltr">Contents</bdi> و <bdi dir="ltr">Actions</bdi> هر دو روی <bdi dir="ltr">Read and write</bdi>.</li>
     <li><b>Generate token</b> را بزنید، کلید را کپی کنید و همین‌جا وارد کنید.</li>
